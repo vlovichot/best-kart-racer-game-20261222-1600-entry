@@ -11,7 +11,9 @@ export const START_SEGMENT = 20;     // segment holding the start/finish line
 export const START_Z = START_SEGMENT * SEG_LEN;
 export const TOTAL_LAPS = 3;
 export const MAX_SPEED = 6250;       // world units per second
-export const OFFROAD_MAX = 2350;
+// Off-road cap: high enough to recover from a cut corner, low enough
+// that grass is never the fast line.
+export const OFFROAD_MAX = 2400;
 // How hard curves push the kart out. Eased from 0.315 after a handling
 // pass: at full speed the old value shoved the kart off the racing line
 // before a drift could catch it, so corners felt punishing rather than
