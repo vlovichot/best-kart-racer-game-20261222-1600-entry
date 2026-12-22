@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberline GP — a kart racer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8F%8E%3C/text%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body {
+    background: radial-gradient(120% 120% at 50% 0%, #3a2a63 0%, #191233 55%, #0d0a24 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Trebuchet MS", Verdana, sans-serif; overflow: hidden;
+  }
+  #stage { position: relative; width: min(100vw, 177.78vh); }
+  canvas {
+    display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+    border-radius: 10px; box-shadow: 0 24px 70px rgba(0,0,0,0.55);
+    touch-action: none; user-select: none; -webkit-user-select: none;
+    background: #2c2a72;
+  }
+  #help {
+    position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%);
+    color: rgba(255,255,255,0.92); background: rgba(14,12,38,0.55);
+    padding: 5px 16px; border-radius: 999px; font-size: 13px; white-space: nowrap;
+    pointer-events: none;
+  }
+  body.shot #help { display: none; }
+  body.shot canvas { border-radius: 0; box-shadow: none; }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="960" height="540" aria-label="Emberline GP kart racing game"></canvas>
+    <div id="help">←→ steer · ↑ gas · ↓ brake · SHIFT drift · SPACE item · P pause · M mute</div>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
