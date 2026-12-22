@@ -12,7 +12,11 @@ export const START_Z = START_SEGMENT * SEG_LEN;
 export const TOTAL_LAPS = 3;
 export const MAX_SPEED = 6250;       // world units per second
 export const OFFROAD_MAX = 2350;
-export const CENTRIFUGAL = 0.315;    // how hard curves push the kart out
+// How hard curves push the kart out. Eased from 0.315 after a handling
+// pass: at full speed the old value shoved the kart off the racing line
+// before a drift could catch it, so corners felt punishing rather than
+// drifty. 0.30 keeps the slide readable while still rewarding a lift.
+export const CENTRIFUGAL = 0.30;
 
 export const RACERS = [
   { name: 'You',   body: '#12b5a5', trim: '#ffb02e', helmet: '#ff7847', skill: 1.0 },
